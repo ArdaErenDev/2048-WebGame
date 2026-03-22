@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2048 Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Main Menu -->
+    <div class="main-menu" id="main-menu">
+        <div class="menu-content">
+            <h1 class="game-title">2048</h1>
+            <p class="menu-subtitle">Join the tiles, get to 2048!</p>
+            
+            <div class="menu-buttons">
+                <button class="menu-button primary" onclick="gameManager.startGame()">Start Game</button>
+                <button class="menu-button secondary" onclick="gameManager.showSettings()">Settings</button>
+                <button class="menu-button secondary" onclick="gameManager.showInfo()">How to Play</button>
+            </div>
+            
+            <div class="menu-stats">
+                <div class="stat-item">
+                    <span class="stat-label">Best Score</span>
+                    <span class="stat-value" id="menu-best">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Games Played</span>
+                    <span class="stat-value" id="games-played">0</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Settings Panel -->
+    <div class="settings-panel" id="settings-panel">
+        <div class="panel-content">
+            <h2>Settings</h2>
+            
+            <div class="setting-group">
+                <label class="setting-label">
+                    <input type="checkbox" id="sound-toggle" checked>
+                    <span>Sound Effects</span>
+                </label>
+            </div>
+            
+            <div class="setting-group">
+                <label class="setting-label">
+                    <span>Grid Size</span>
+                    <select id="grid-size">
+                        <option value="3">3x3</option>
+                        <option value="4" selected>4x4</option>
+                        <option value="5">5x5</option>
+                    </select>
+                </label>
+            </div>
+            
+            <div class="setting-group">
+                <label class="setting-label">
+                    <span>Theme</span>
+                    <select id="theme-select">
+                        <option value="classic" selected>Classic</option>
+                        <option value="dark">Dark</option>
+                        <option value="neon">Neon</option>
+                    </select>
+                </label>
+            </div>
+            
+            <div class="panel-buttons">
+                <button class="menu-button primary" onclick="gameManager.saveSettingsData()">Save</button>
+                <button class="menu-button secondary" onclick="gameManager.closeSettings()">Cancel</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Info Panel -->
+    <div class="info-panel" id="info-panel">
+        <div class="panel-content">
+            <h2>How to Play</h2>
+            
+            <div class="info-section">
+                <h3>Objective</h3>
+                <p>Join the tiles to get to the 2048 tile! When two tiles with the same number touch, they merge into one.</p>
+            </div>
+            
+            <div class="info-section">
+                <h3>Controls</h3>
+                <ul>
+                    <li><strong>Desktop:</strong> Use arrow keys to move tiles</li>
+                    <li><strong>Mobile:</strong> Swipe in any direction to move tiles</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <h3>Tips</h3>
+                <ul>
+                    <li>Keep your highest value tile in a corner</li>
+                    <li>Build chains of smaller tiles</li>
+                    <li>Plan your moves ahead</li>
+                    <li>Don't let the board get too crowded</li>
+                </ul>
+            </div>
+            
+            <div class="info-section">
+                <h3>Scoring</h3>
+                <p>Each time two tiles merge, the value of the new tile is added to your score. Try to beat your best score!</p>
+            </div>
+            
+            <div class="panel-buttons">
+                <button class="menu-button primary" onclick="gameManager.closeInfo()">Got it!</button>
+            </div>
+        </div>
+    </div>
+    <!-- Game Container -->
+    <div class="game-wrapper" id="game-wrapper" style="display: none;">
+        <header>
+            <div class="header-left">
+                <button class="back-button" onclick="gameManager.backToMenu()">← Menu</button>
+            </div>
+            <h1>2048</h1>
+            <div class="score-container">
+                <div class="score-box">
+                    <div class="score-label">SCORE</div>
+                    <div class="score" id="score">0</div>
+                </div>
+                <div class="score-box">
+                    <div class="score-label">BEST</div>
+                    <div class="score" id="best">0</div>
+                </div>
+            </div>
+        </header>
+        
+        <div class="game-container">
+            <div class="game-message" id="game-message">
+                <p></p>
+                <div class="lower">
+                    <a class="retry-button" onclick="gameManager.game.restart()">Try again</a>
+                </div>
+            </div>
+            
+            <div class="grid-container">
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+                <div class="grid-row">
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                    <div class="grid-cell"></div>
+                </div>
+            </div>
+            
+            <div class="tile-container" id="tile-container">
+            </div>
+        </div>
+        
+        <div class="game-explanation">
+            <p class="game-intro">Join the tiles, get to <strong>2048!</strong></p>
+            <p class="game-explanation-text"><strong>HOW TO PLAY:</strong> Use your <strong>arrow keys</strong> to move the tiles. Tiles with the same number <strong>merge into one</strong> when they touch. Add them up to reach <strong>2048!</strong></p>
+        </div>
+        
+        <div class="restart-button" onclick="gameManager.game.restart()">New Game</div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
